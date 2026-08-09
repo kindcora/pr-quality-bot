@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Updated official CI actions to v7 and refreshed compatible development dependencies.
+- Kept Dependabot on the supported TypeScript 6 and Node 24 type-definition majors.
+
 ## [1.0.0] - 2026-08-09
 
 ### Added
