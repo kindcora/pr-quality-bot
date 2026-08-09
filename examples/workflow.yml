@@ -1,0 +1,22 @@
+name: PR quality
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Analyze pull request
+        id: quality
+        uses: kindcora/pr-quality-bot@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          fail-on: high
+          max-changed-files: 50
+          max-changed-lines: 1200

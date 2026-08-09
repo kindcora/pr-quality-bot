@@ -1,0 +1,54 @@
+{
+  "name": "pr-quality-bot",
+  "version": "1.0.0",
+  "description": "A reusable GitHub Action that reviews pull-request hygiene and change risk.",
+  "type": "module",
+  "private": true,
+  "author": "Hoang Ha Dang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kindcora/pr-quality-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kindcora/pr-quality-bot/issues"
+  },
+  "homepage": "https://github.com/kindcora/pr-quality-bot#readme",
+  "keywords": [
+    "automation",
+    "code-review",
+    "github-action",
+    "pull-request",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "analyze": "tsx src/cli.ts",
+    "build": "ncc build src/index.ts -o dist --minify --source-map",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@actions/core": "3.0.1",
+    "@actions/github": "9.1.1",
+    "picomatch": "4.0.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.10.1",
+    "@types/picomatch": "4.0.3",
+    "@vercel/ncc": "0.44.1",
+    "@vitest/coverage-v8": "4.1.10",
+    "eslint": "10.8.1",
+    "globals": "16.5.0",
+    "tsx": "4.23.11",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.66.0",
+    "vitest": "4.1.10"
+  }
+}

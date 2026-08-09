@@ -1,0 +1,56 @@
+{
+  "number": 128,
+  "title": "feat(auth): add passkey sign-in",
+  "body": "Adds passkey registration and sign-in behind a feature flag. The PR includes unit tests, migration notes, and a rollback path for existing sessions.",
+  "author": "octocat",
+  "base": "main",
+  "head": "feat/passkeys",
+  "draft": false,
+  "additions": 420,
+  "deletions": 85,
+  "changedFiles": 6,
+  "files": [
+    {
+      "filename": "src/auth/passkeys.ts",
+      "status": "added",
+      "additions": 190,
+      "deletions": 0,
+      "changes": 190
+    },
+    {
+      "filename": "src/auth/session.ts",
+      "status": "modified",
+      "additions": 70,
+      "deletions": 35,
+      "changes": 105
+    },
+    {
+      "filename": "tests/auth/passkeys.test.ts",
+      "status": "added",
+      "additions": 120,
+      "deletions": 0,
+      "changes": 120
+    },
+    {
+      "filename": "migrations/20260809_add_passkeys.sql",
+      "status": "added",
+      "additions": 25,
+      "deletions": 0,
+      "changes": 25
+    },
+    {
+      "filename": "docs/authentication.md",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 10,
+      "changes": 25
+    },
+    {
+      "filename": "package-lock.json",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 40,
+      "changes": 40
+    }
+  ]
+}

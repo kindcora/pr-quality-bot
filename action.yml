@@ -1,0 +1,72 @@
+name: PR Quality Bot
+description: Review pull-request hygiene, test coverage signals, sensitive files, and change risk.
+author: Hoang Ha Dang
+
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  github-token:
+    description: Token used to read pull requests and write the report comment.
+    required: true
+  post-comment:
+    description: Create or update a single report comment on the pull request.
+    required: false
+    default: "true"
+  fail-on:
+    description: Lowest finding severity that fails the action (never, low, medium, or high).
+    required: false
+    default: high
+  min-description-length:
+    description: Minimum number of visible characters required in the PR description.
+    required: false
+    default: "80"
+  max-changed-files:
+    description: File count above which the pull request receives a size finding.
+    required: false
+    default: "50"
+  max-changed-lines:
+    description: Added plus deleted lines above which the pull request receives a size finding.
+    required: false
+    default: "1200"
+  require-conventional-title:
+    description: Require titles such as feat(scope), fix, docs, or chore.
+    required: false
+    default: "true"
+  require-tests:
+    description: Report source changes that do not include a matching test file.
+    required: false
+    default: "true"
+  source-patterns:
+    description: Optional comma-separated or multiline globs that replace the default source patterns.
+    required: false
+  test-patterns:
+    description: Optional comma-separated or multiline globs that replace the default test patterns.
+    required: false
+  docs-patterns:
+    description: Optional comma-separated or multiline globs that replace the default documentation patterns.
+    required: false
+  ignore-patterns:
+    description: Optional comma-separated or multiline globs that replace the default ignored-file patterns.
+    required: false
+  sensitive-patterns:
+    description: Optional comma-separated or multiline globs that replace the default sensitive-file patterns.
+    required: false
+  dependency-patterns:
+    description: Optional comma-separated or multiline globs that replace the default dependency-file patterns.
+    required: false
+
+outputs:
+  risk-score:
+    description: Numeric risk score from 0 to 100.
+  risk-level:
+    description: Risk level (low, moderate, high, or critical).
+  findings-count:
+    description: Number of findings in the report.
+  report:
+    description: Complete Markdown report.
+
+runs:
+  using: node24
+  main: dist/index.js
